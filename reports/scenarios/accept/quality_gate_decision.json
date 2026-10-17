@@ -1,0 +1,43 @@
+{
+  "decision": "ACCEPT",
+  "model_version": "candidate-tp2",
+  "baseline_version": "tp1-reference",
+  "checks": [
+    {
+      "name": "minimum_recall",
+      "observed": 0.38,
+      "threshold": 0.35,
+      "passed": true
+    },
+    {
+      "name": "minimum_precision",
+      "observed": 0.76,
+      "threshold": 0.7,
+      "passed": true
+    },
+    {
+      "name": "minimum_f1",
+      "observed": 0.5066666666666667,
+      "threshold": 0.45,
+      "passed": true
+    },
+    {
+      "name": "baseline_recall",
+      "observed": 0.38,
+      "baseline": 0.38,
+      "allowed_drop": 0.1,
+      "passed": true
+    },
+    {
+      "name": "baseline_f1",
+      "observed": 0.5066666666666667,
+      "baseline": 0.5066666667,
+      "allowed_drop": 0.1,
+      "passed": true
+    }
+  ],
+  "reasons": [],
+  "candidate_run_id": "4e9fdc687e774414beb63b234eb11ef1",
+  "parent_run_id": null,
+  "data_sha256": "dc6790ab24276b7ad59f97149734dbb444e7ca7218173387ec6a4501aca70af3"
+}

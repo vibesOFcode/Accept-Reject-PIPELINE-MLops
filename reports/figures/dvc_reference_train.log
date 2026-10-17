@@ -1,0 +1,65 @@
+Running stage 'validate':
+> python -m maintenance_ml.data.validate --data data/raw/machines.csv
+{
+  "status": "PASS",
+  "rows": 5000,
+  "checks": [
+    {
+      "name": "expected_columns",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "no_missing_values",
+      "status": "PASS",
+      "observed": 0,
+      "by_column": {
+        "machine_id": 0,
+        "machine_type": 0,
+        "air_temperature_k": 0,
+        "process_temperature_k": 0,
+        "rotational_speed_rpm": 0,
+        "torque_nm": 0,
+        "tool_wear_min": 0,
+        "machine_failure": 0
+      }
+    },
+    {
+      "name": "pandera_schema",
+      "status": "PASS"
+    },
+    {
+      "name": "minimum_rows",
+      "status": "PASS",
+      "observed": 5000,
+      "minimum": 1000
+    },
+    {
+      "name": "target_has_two_classes",
+      "status": "PASS",
+      "observed": 2
+    },
+    {
+      "name": "target_positive_rate",
+      "status": "PASS",
+      "positive_count": 200,
+      "observed": 0.04,
+      "minimum_exclusive": 0.0,
+      "maximum_exclusive": 0.5
+    }
+  ],
+  "errors": [],
+  "dataset": "data\\raw\\machines.csv"
+}
+Generating lock file 'dvc.lock'
+Updating lock file 'dvc.lock'
+
+Running stage 'prepare':
+> python -m maintenance_ml.data.prepare
+Updating lock file 'dvc.lock'
+
+Running stage 'train':
+> python -m maintenance_ml.modeling.train
+Updating lock file 'dvc.lock'
+Use `dvc push` to send your updates to remote storage.

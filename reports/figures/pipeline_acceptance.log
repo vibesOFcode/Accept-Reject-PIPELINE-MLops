@@ -1,0 +1,26 @@
+make test
+make[1]: Entering directory '/mnt/c/Users/AYA/Desktop/TP2-MLops'
+mkdir -p reports
+PYTHONPATH=. uv run --locked python -m pytest -q --junitxml=reports/test_report.xml
+......................                                                   [100%]
+- generated xml file: /mnt/c/Users/AYA/Desktop/TP2-MLops/reports/test_report.xml -
+22 passed in 5.58s
+make[1]: Leaving directory '/mnt/c/Users/AYA/Desktop/TP2-MLops'
+make mlflow-health
+make[1]: Entering directory '/mnt/c/Users/AYA/Desktop/TP2-MLops'
+MLflow server accessible: http://127.0.0.1:5000/
+make[1]: Leaving directory '/mnt/c/Users/AYA/Desktop/TP2-MLops'
+make repro
+make[1]: Entering directory '/mnt/c/Users/AYA/Desktop/TP2-MLops'
+make dvc-init
+make[2]: Entering directory '/mnt/c/Users/AYA/Desktop/TP2-MLops'
+test -f .dvc/config || uv run --locked dvc init --no-scm
+make[2]: Leaving directory '/mnt/c/Users/AYA/Desktop/TP2-MLops'
+PYTHONPATH=. uv run --locked dvc repro
+Stage 'validate' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'train' didn't change, skipping
+Stage 'evaluate' didn't change, skipping
+Stage 'quality_gate' didn't change, skipping
+Data and pipelines are up to date.
+make[1]: Leaving directory '/mnt/c/Users/AYA/Desktop/TP2-MLops'

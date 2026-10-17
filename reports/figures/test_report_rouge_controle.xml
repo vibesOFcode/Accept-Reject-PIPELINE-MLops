@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.266" timestamp="2026-10-11T23:36:34.567891+01:00" hostname="LAPTOP-BJVC52NS"><testcase classname="tests.test_controlled_failure_tmp" name="test_controlled_failure_blocks_tests_before_pipeline" time="0.002"><failure message="AssertionError: Erreur contrôlée : ce candidat à recall insuffisant est bien REJECT.&#10;assert 'REJECT' == 'ACCEPT'&#10;  &#10;  - ACCEPT&#10;  + REJECT">def test_controlled_failure_blocks_tests_before_pipeline():
+        decision = evaluate_quality_gate(
+            {"accuracy": 0.97, "precision": 0.90, "recall": 0.20, "f1": 0.33},
+            {"model_version": "tp1-reference", "recall": 0.62, "f1": 0.66},
+            {
+                "min_recall": 0.50,
+                "min_precision": 0.50,
+                "min_f1": 0.45,
+                "max_recall_drop": 0.20,
+                "max_f1_drop": 0.20,
+            },
+        )
+    
+&gt;       assert decision["decision"] == "ACCEPT", (
+            "Erreur contrôlée : ce candidat à recall insuffisant est bien REJECT."
+        )
+E       AssertionError: Erreur contrôlée : ce candidat à recall insuffisant est bien REJECT.
+E       assert 'REJECT' == 'ACCEPT'
+E         
+E         - ACCEPT
+E         + REJECT
+
+tests\test_controlled_failure_tmp.py:17: AssertionError</failure></testcase></testsuite></testsuites>

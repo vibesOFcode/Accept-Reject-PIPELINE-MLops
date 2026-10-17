@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.9704,
+  "precision": 0.76,
+  "recall": 0.38,
+  "f1": 0.5066666667,
+  "model_version": "tp1-reference",
+  "source": "starter_reference_execution",
+  "dataset": {
+    "path": "data/raw/machines.csv",
+    "rows": 5000,
+    "positive_count": 200,
+    "positive_rate": 0.04
+  },
+  "note": "Starter reference values; replace metrics and provenance with the student's actual TP1 run before final submission."
+}

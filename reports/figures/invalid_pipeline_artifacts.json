@@ -1,0 +1,14 @@
+﻿{
+    "dvc_exit":  255,
+    "artifacts_before_sha256":  {
+                                    "models\\model.joblib":  "BAB1DF225462FFF40C622F4D912C78477204A35CBB2C615CFFAA7E9A03D49AB6",
+                                    "data\\processed\\train.csv":  "EA3386C8DDD8E85EB60B5F64AE682213C0640B9D9C567E153BCE2E3ED585F5BD",
+                                    "data\\processed\\test.csv":  "C4493F1A16C893737E05240EB1E749A52B3AC78B789C640B62777D97BC612C1F"
+                                },
+    "artifacts_after_sha256":  {
+                                   "models\\model.joblib":  "BAB1DF225462FFF40C622F4D912C78477204A35CBB2C615CFFAA7E9A03D49AB6",
+                                   "data\\processed\\train.csv":  "EA3386C8DDD8E85EB60B5F64AE682213C0640B9D9C567E153BCE2E3ED585F5BD",
+                                   "data\\processed\\test.csv":  "C4493F1A16C893737E05240EB1E749A52B3AC78B789C640B62777D97BC612C1F"
+                               },
+    "all_unchanged":  true
+}

@@ -1,0 +1,65 @@
+﻿Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\AYA\Desktop\TP2-MLops\maintenance_ml\data\validate.py", line 164, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\AYA\Desktop\TP2-MLops\maintenance_ml\data\validate.py", line 160, in main
+    raise ValueError("; ".join(report["errors"]))
+ValueError: isin(['A', 'B', 'C']): machine_type=X; greater_than_or_equal_to(0): tool_wear_min=-10; isin([0, 1]): machine_failure=3
+{
+  "status": "FAIL",
+  "rows": 5000,
+  "checks": [
+    {
+      "name": "expected_columns",
+      "status": "PASS",
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "no_missing_values",
+      "status": "PASS",
+      "observed": 0,
+      "by_column": {
+        "machine_id": 0,
+        "machine_type": 0,
+        "air_temperature_k": 0,
+        "process_temperature_k": 0,
+        "rotational_speed_rpm": 0,
+        "torque_nm": 0,
+        "tool_wear_min": 0,
+        "machine_failure": 0
+      }
+    },
+    {
+      "name": "pandera_schema",
+      "status": "FAIL"
+    },
+    {
+      "name": "minimum_rows",
+      "status": "PASS",
+      "observed": 5000,
+      "minimum": 1000
+    },
+    {
+      "name": "target_has_two_classes",
+      "status": "PASS",
+      "observed": 2
+    },
+    {
+      "name": "target_positive_rate",
+      "status": "PASS",
+      "positive_count": 200,
+      "observed": 0.04,
+      "minimum_exclusive": 0.0,
+      "maximum_exclusive": 0.5
+    }
+  ],
+  "errors": [
+    "isin(['A', 'B', 'C']): machine_type=X",
+    "greater_than_or_equal_to(0): tool_wear_min=-10",
+    "isin([0, 1]): machine_failure=3"
+  ],
+  "dataset": "data\\external\\machines_invalid.csv"
+}

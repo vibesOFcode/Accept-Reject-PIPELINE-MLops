@@ -1,0 +1,15 @@
+.venv*/
+__pycache__/
+*.pyc
+mlflow.db
+mlartifacts/
+.dvc/cache/
+data/processed/
+models/*.joblib
+models/*.json
+reports/data_validation.json
+reports/metrics.json
+reports/run_manifest.json
+reports/quality_gate_decision.json
+reports/test_report.xml
+reports/tp2_report.md

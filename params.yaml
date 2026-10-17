@@ -1,0 +1,23 @@
+seed: 42
+test_size: 0.25
+
+data:
+  path: data/raw/machines.csv
+
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  experiment_name: tp2-predictive-maintenance
+
+model:
+  C: 1.0
+  max_iter: 1000
+
+quality_gate:
+  # Absolute floors: recall limits missed failures; precision limits false alarms;
+  # F1 enforces a minimum balance between both metrics.
+  min_recall: 0.35
+  min_precision: 0.70
+  min_f1: 0.45
+  # Maximum tolerated regression relative to the reference baseline.
+  max_recall_drop: 0.10
+  max_f1_drop: 0.10

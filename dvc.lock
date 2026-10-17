@@ -1,0 +1,156 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m maintenance_ml.data.validate --data data/raw/machines.csv
+    deps:
+    - path: data/raw/machines.csv
+      hash: md5
+      md5: c0789b9e5ac50e6f2eb1e726abf0cb50
+      size: 201295
+      isexec: true
+    - path: maintenance_ml/data/schema.py
+      hash: md5
+      md5: 7d1230e1300daffd60d83813964da183
+      size: 1074
+      isexec: true
+    - path: maintenance_ml/data/validate.py
+      hash: md5
+      md5: b223e1043db37ff7787c239177ac48a8
+      size: 5638
+      isexec: true
+    params:
+      params.yaml:
+        data.path: data/raw/machines.csv
+    outs:
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 301d153477b801591422e627bac8eb50
+      size: 1052
+      isexec: true
+  prepare:
+    cmd: python -m maintenance_ml.data.prepare
+    deps:
+    - path: data/raw/machines.csv
+      hash: md5
+      md5: c0789b9e5ac50e6f2eb1e726abf0cb50
+      size: 201295
+      isexec: true
+    - path: maintenance_ml/data/prepare.py
+      hash: md5
+      md5: f309c512f56d0718879c17975e2ae1a1
+      size: 1326
+      isexec: true
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 301d153477b801591422e627bac8eb50
+      size: 1052
+      isexec: true
+    params:
+      params.yaml:
+        data.path: data/raw/machines.csv
+        seed: 42
+        test_size: 0.25
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: d1782e45febc9b8921d2a919980a290a
+      size: 50448
+      isexec: true
+    - path: data/processed/train.csv
+      hash: md5
+      md5: d57b1537f8b61c5feb0bf0ee76cb32fa
+      size: 150972
+      isexec: true
+  train:
+    cmd: python -m maintenance_ml.modeling.train
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: d57b1537f8b61c5feb0bf0ee76cb32fa
+      size: 150972
+      isexec: true
+    - path: maintenance_ml/modeling/train.py
+      hash: md5
+      md5: 153f86d1200d81ee4b1e95e7260dd1cc
+      size: 1205
+      isexec: true
+    params:
+      params.yaml:
+        model.C: 1.0
+        model.max_iter: 1000
+        seed: 42
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 8fc5e2abf69802f3eae0ba48f0782387
+      size: 3521
+      isexec: true
+  evaluate:
+    cmd: python -m maintenance_ml.modeling.evaluate
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: d1782e45febc9b8921d2a919980a290a
+      size: 50448
+      isexec: true
+    - path: maintenance_ml/modeling/evaluate.py
+      hash: md5
+      md5: 62391aa9824d97eae7cc8696f21a398f
+      size: 3600
+      isexec: true
+    - path: models/model.joblib
+      hash: md5
+      md5: 8fc5e2abf69802f3eae0ba48f0782387
+      size: 3521
+      isexec: true
+    params:
+      params.yaml:
+        mlflow.experiment_name: tp2-predictive-maintenance
+        mlflow.tracking_uri: http://127.0.0.1:5000
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 5a2bc8cb2afd5e24948f87ce74ceb5f4
+      size: 91
+      isexec: true
+    - path: reports/run_manifest.json
+      hash: md5
+      md5: aa2eb9cb57502bff9d9102dd86b16fcc
+      size: 858
+      isexec: true
+  quality_gate:
+    cmd: python -m maintenance_ml.modeling.quality_gate
+    deps:
+    - path: maintenance_ml/modeling/quality_gate.py
+      hash: md5
+      md5: 4ea8ee476190150013aa45f5b124aac2
+      size: 3823
+      isexec: true
+    - path: quality_gates/baseline_metrics.json
+      hash: md5
+      md5: 65395d6c2d9f2ce8d11f007b1a46fac5
+      size: 422
+      isexec: true
+    - path: reports/metrics.json
+      hash: md5
+      md5: 5a2bc8cb2afd5e24948f87ce74ceb5f4
+      size: 91
+      isexec: true
+    - path: reports/run_manifest.json
+      hash: md5
+      md5: aa2eb9cb57502bff9d9102dd86b16fcc
+      size: 858
+      isexec: true
+    params:
+      params.yaml:
+        quality_gate.max_f1_drop: 0.1
+        quality_gate.max_recall_drop: 0.1
+        quality_gate.min_f1: 0.45
+        quality_gate.min_precision: 0.7
+        quality_gate.min_recall: 0.35
+    outs:
+    - path: reports/quality_gate_decision.json
+      hash: md5
+      md5: fda00e31727433a70bfbbfba69c2bbed
+      size: 963
+      isexec: true
